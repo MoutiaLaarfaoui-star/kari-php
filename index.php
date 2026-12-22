@@ -1,7 +1,7 @@
 <?php 
 require_once __DIR__ . '/config/db.php';
 
-$stmt = $pdo->query("SELECT COUNT(*) AS total FROM client");
+$stmt = $pdo->query("SELECT COUNT(*) AS total FROM vehicule");
 
 $total = $stmt->fetch();
 
@@ -172,4 +172,3 @@ $res = $vation->fetch();
             <p class="mt-1 text-xs text-ink/45">Somme des montants numériques</p>
           </article>
         </section> 
-

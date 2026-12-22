@@ -3,7 +3,7 @@ $host = "127.0.0.1";
 $port = "3306";
 $db   = "kari";
 $user = "root";
-$pass = "MLaa201963$/"; 
+$pass = "MLaa201963$/";
 
 $dsn = "mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4";
 
