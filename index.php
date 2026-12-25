@@ -2,6 +2,8 @@
 <?php
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/config/creat.php';
+require_once __DIR__ . '/config/delete.php';
+require_once __DIR__ . '/config/edit.php';
 
 // =====================================
 // DASHBOARD STATISTICS
@@ -12,7 +14,7 @@ $total_vehicules = (int) $pdo
     ->query("SELECT COUNT(*) FROM vehicule")
     ->fetchColumn();
 
-// Available vehicles today
+// vehicles despo 
 $sql_disponibles = "
     SELECT COUNT(*)
     FROM vehicule v
@@ -179,7 +181,7 @@ function e($value): string {
             <button
                 id="menu-toggle"
                 type="button"
-                class="grid h-10 w-10 place-items-center rounded-xl border border-white/15 lg:hidden"
+                class="grid h-10 w-10 place-items-center rounded-xl border border-white/15 transition duration-200 hover:border-lime/60 hover:bg-white/10 hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime lg:hidden"
             >
                 ☰
             </button>
@@ -192,23 +194,23 @@ function e($value): string {
 
         <nav id="dashboard-nav" class="hidden grid-cols-2 gap-2 lg:flex lg:flex-col">
 
-            <a href="#overview" class="rounded-xl bg-white/10 px-3 py-3 text-sm font-bold">
+            <a href="#overview" class="dashboard-link group flex items-center gap-3 rounded-xl border border-white/10 bg-white/10 px-3 py-3 text-sm font-bold text-white shadow-sm transition duration-200 hover:translate-x-1 hover:border-lime/30 hover:bg-white/15 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
                 ▦ Vue d’ensemble
             </a>
 
-            <a href="#fleet" class="rounded-xl px-3 py-3 text-sm text-white/65 hover:bg-white/10">
+            <a href="#fleet" class="dashboard-link group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-sm text-white/65 transition duration-200 hover:translate-x-1 hover:border-white/10 hover:bg-white/10 hover:text-lime hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
                 ◉ Parc automobile
             </a>
 
-            <a href="#reservations" class="rounded-xl px-3 py-3 text-sm text-white/65 hover:bg-white/10">
+            <a href="#reservations" class="dashboard-link group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-sm text-white/65 transition duration-200 hover:translate-x-1 hover:border-white/10 hover:bg-white/10 hover:text-lime hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
                 ▤ Réservations
             </a>
 
-            <a href="#maintenance" class="rounded-xl px-3 py-3 text-sm text-white/65 hover:bg-white/10">
+            <a href="#maintenance" class="dashboard-link group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-sm text-white/65 transition duration-200 hover:translate-x-1 hover:border-white/10 hover:bg-white/10 hover:text-lime hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
                 ⚙ Entretiens
             </a>
 
-            <a href="#admin-actions" class="rounded-xl px-3 py-3 text-sm text-white/65 hover:bg-white/10">
+            <a href="#admin-actions" class="dashboard-link group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-sm text-white/65 transition duration-200 hover:translate-x-1 hover:border-white/10 hover:bg-white/10 hover:text-lime hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
                 ＋ Administration
             </a>
 
@@ -371,16 +373,16 @@ function e($value): string {
             </div>
 
 
-            <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <div id="add" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
 
 
                 <!-- ================================= -->
                 <!-- ADD CLIENT -->
                 <!-- ================================= -->
 
-                <details class="rounded-xl border border-black/[0.08] p-4">
+                <details  class="rounded-xl border border-black/[0.08] p-4">
 
-                    <summary class="cursor-pointer font-bold text-forest">
+                    <summary id="clientDetails" class="cursor-pointer font-bold text-forest">
                         Ajouter un client
                     </summary>
 
@@ -388,7 +390,7 @@ function e($value): string {
 
                         <input type="hidden" name="client" value="client">
 
-                        <div class="grid grid-cols-2 gap-3">
+                        <div id="add-client" class="grid grid-cols-2 gap-3">
 
                             <label class="block text-xs font-semibold text-ink/60">
                                 Prénom
@@ -916,14 +918,96 @@ function e($value): string {
         <!-- ================================= -->
 
 
-<section id="fleet" class="mt-6 rounded-2xl border border-black/[0.05] bg-white p-5 shadow-sm">
+<section id="clien" class=" mt-6 rounded-2xl border border-black/[0.05] bg-white p-5 shadow-sm">
+    <div id="cli-mod" class="hidden">
+                     <form method="POST" action="" class=" mt-4 space-y-3">
+                        <h1 class="text-xl font-bold">modifier</h1>
 
-    <h2 class="mb-4 font-display text-lg font-extrabold">
+                        <input type="hidden" name="client" value="client">
+
+                        <div id="add-client" class="grid grid-cols-2 gap-3">
+
+                            <label class="block text-xs font-semibold text-ink/60">
+                                Prénom
+
+                                <input
+                                    name="prenom"
+                                    required
+                                    value="<?= e($prenom) ?>"
+                                    class="mt-1 w-full rounded-lg border border-black/10 px-3 py-2 text-sm"
+                                >
+                            </label>
+
+                            <label class="block text-xs font-semibold text-ink/60">
+                                Nom
+
+                                <input
+                                    name="nom"
+                                    required
+                                    value="<?= e($nom) ?>"
+                                    class="mt-1 w-full rounded-lg border border-black/10 px-3 py-2 text-sm"
+                                >
+                            </label>
+
+                        </div>
+
+
+                        <label class="block text-xs font-semibold text-ink/60">
+                            Téléphone
+
+                            <input
+                                name="telephone"
+                                type="tel"
+                                required
+                                value="<?= e($telephone) ?>"
+                                class="mt-1 w-full rounded-lg border border-black/10 px-3 py-2 text-sm"
+                            >
+                        </label>
+
+
+                        <label class="block text-xs font-semibold text-ink/60">
+                            E-mail
+
+                            <input
+                                name="email"
+                                type="email"
+                                required
+                                value="<?= e($email) ?>"
+                                class="mt-1 w-full rounded-lg border border-black/10 px-3 py-2 text-sm"
+                            >
+                        </label>
+
+
+                        <?php if (!empty($errormessage)): ?>
+                            <div class="rounded-lg bg-red-100 p-3 text-sm text-red-700">
+                                <?= e($errormessage) ?>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if (!empty($succsesmessage)): ?>
+                            <div class="rounded-lg bg-green-100 p-3 text-sm text-green-700">
+                                <?= e($succsesmessage) ?>
+                            </div>
+                        <?php endif; ?>
+
+
+                        <button
+                            type="submit"
+                            class="w-full rounded-lg bg-forest px-4 py-2.5 text-sm font-bold text-white hover:bg-[#164735]"
+                        >
+                            Enregistrer le client
+                        </button>
+
+                    </form>  
+    </div>
+                   
+    <div id="cli-info" class="">
+                      <h2 class="mb-4 font-display text-lg font-extrabold">
         les clients
-    </h2>
+        </h2>
 
-    <!-- Scroll container -->
-    <div class="max-h-[500px] overflow-auto rounded-xl border border-black/5
+        <!-- Scroll container -->
+            <div class="max-h-[500px] overflow-auto rounded-xl border border-black/5
                 [&::-webkit-scrollbar]:w-2
                 [&::-webkit-scrollbar]:h-2
                 [&::-webkit-scrollbar-track]:bg-gray-100
@@ -946,67 +1030,73 @@ function e($value): string {
 
             <tbody>
 
-                <?php foreach ($clients as $veh): ?>
+          <?php foreach ($clients as $veh): ?>
 
-                    <tr class="border-b border-black/5 transition hover:bg-[#f5f7f4]">
+       <tr class="border-b border-black/5 transition hover:bg-[#f5f7f4]">
 
-                        <td class="p-3">
-                            <?= e($veh['id_client']) ?>
-                        </td>
+        <td class="p-3"><?= e($veh['id_client']) ?></td>
+        <td class="p-3"><?= e($veh['nom']) ?></td>
+        <td class="p-3"><?= e($veh['prenom']) ?></td>
+        <td class="p-3"><?= e($veh['telephone']) ?></td>
+        <td class="p-3"><?= e($veh['email']) ?></td>
 
-                        <td class="p-3">
-                            <?= e($veh['nom']) ?>
-                        </td>
+        <td class="p-3">
+            <div class="flex items-center gap-2">
 
-                        <td class="p-3">
-                            <?= e($veh['prenom']) ?>
-                        </td>
+                <!-- Delete form -->
+                <form method="POST" class="flex items-center gap-2">
 
-                        <td class="p-3">
-                            <?= e($veh['telephone']) ?>
-                        </td>
+                    <input type="hidden" name="form_type" value="client">
+                    <input type="hidden" name="id_client" value="<?= e($veh['id_client']) ?>">
 
-                        <td class="p-3">
-                            <?= e($veh['email']) ?>
-                        </td>
+                    <button
+                        type="button"
+                        onclick="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.nextElementSibling.classList.remove('hidden');"
+                        class="whitespace-nowrap rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                        Supprimer
+                    </button>
 
-                        <td class="p-3">
-                            <div class="flex items-center gap-2">
+                    <!-- Confirm -->
+                    <button
+                        type="submit"
+                        name="action"
+                        value="delete"
+                        class="hidden whitespace-nowrap rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                        Confirmer
+                    </button>
 
-                                <!-- Delete -->
-                                <form method="POST">
-                                    <input type="hidden" name="form_type" value="vehicle">
-                                    <input type="hidden" name="id_client" value="<?= e($veh['id_client']) ?>">
+                    <!-- Cancel -->
+                    <button
+                        type="button"
+                        onclick="this.previousElementSibling.classList.add('hidden'); this.classList.add('hidden'); this.previousElementSibling.previousElementSibling.classList.remove('hidden');"
+                        class="hidden whitespace-nowrap rounded-lg bg-gray-500 px-3 py-2 text-xs font-bold text-white hover:bg-gray-700">
+                        Annuler
+                    </button>
 
-                                    <button
-                                        type="submit"
-                                        name="action"
-                                        value="delete"
-                                        class="whitespace-nowrap rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-700">
-                                        Supprimer
-                                    </button>
-                                </form>
+                </form>
 
-                                <!-- Edit -->
-                                <form method="POST">
-                                    <input type="hidden" name="form_type" value="vehicle">
-                                    <input type="hidden" name="id_client" value="<?= e($veh['id_client']) ?>">
+                <!-- Edit -->
 
-                                    <button
-                                        type="submit"
-                                        name="action"
-                                        value="edit"
-                                        class="whitespace-nowrap rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-700">
-                                        Modifier
-                                    </button>
-                                </form>
+                        <button
+                           class="cli-edit whitespace-nowrap rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
+                           data-type="client"
+                           data-id="<?= e($veh['id_client']) ?>"
+                           data-nom="<?= e($veh['nom']) ?>"
+                           data-prenom="<?= e($veh['prenom']) ?>"
+                           data-telephone="<?= e($veh['telephone']) ?>"
+                           data-email="<?= e($veh['email']) ?>"
+                           type="button"
+                          >
+                             Modifier
+                        </button>
+               
 
-                            </div>
-                        </td>
+            </div>
+        </td>
 
-                    </tr>
+     </tr>
 
-                <?php endforeach; ?>
+      <?php endforeach; ?>
 
                 <?php if (empty($liste_vehicules)): ?>
                     <tr>
@@ -1019,11 +1109,14 @@ function e($value): string {
             </tbody>
 
         </table>
+       </div>
+
+       <p class="mt-3 text-xs text-ink/50">
+        Faites défiler le tableau pour voir plus de véhicules.
+       </p>
     </div>
 
-    <p class="mt-3 text-xs text-ink/50">
-        Faites défiler le tableau pour voir plus de véhicules.
-    </p>
+    
 
 </section>
 
@@ -1039,8 +1132,8 @@ function e($value): string {
         Parc automobile
     </h2>
 
-    <!-- Scroll container -->
-    <div class="max-h-[500px] overflow-auto rounded-xl border border-black/5
+    <!-- VEHICLE TABLE -->
+    <div id="client-tabel" class="max-h-[500px] overflow-auto rounded-xl border border-black/5
                 [&::-webkit-scrollbar]:w-2
                 [&::-webkit-scrollbar]:h-2
                 [&::-webkit-scrollbar-track]:bg-gray-100
@@ -1067,59 +1160,67 @@ function e($value): string {
 
                     <tr class="border-b border-black/5 transition hover:bg-[#f5f7f4]">
 
-                        <td class="p-3">
-                            <?= e($veh['id_vehicule']) ?>
-                        </td>
-
-                        <td class="p-3">
-                            <?= e($veh['marque']) ?>
-                        </td>
-
-                        <td class="p-3">
-                            <?= e($veh['modele']) ?>
-                        </td>
-
-                        <td class="p-3">
-                            <?= e($veh['immatriculation']) ?>
-                        </td>
+                        <td class="p-3"><?= e($veh['id_vehicule']) ?></td>
+                        <td class="p-3"><?= e($veh['marque']) ?></td>
+                        <td class="p-3"><?= e($veh['modele']) ?></td>
+                        <td class="p-3"><?= e($veh['immatriculation']) ?></td>
 
                         <td class="p-3">
                             <?= number_format($veh['prix_jour'] / 100, 2, ',', '') ?> DH
                         </td>
 
-                        <td class="p-3">
-                            <div class="flex items-center gap-2">
+        <td class="p-3">
+            <div class="flex items-center gap-2">
 
-                                <!-- Delete -->
-                                <form method="POST">
-                                    <input type="hidden" name="form_type" value="vehicle">
-                                    <input type="hidden" name="id_vehicule" value="<?= e($veh['id_vehicule']) ?>">
+                <!-- Delete form -->
+                <form method="POST" class="flex items-center gap-2">
 
-                                    <button
-                                        type="submit"
-                                        name="action"
-                                        value="delete"
-                                        class="whitespace-nowrap rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-700">
-                                        Supprimer
-                                    </button>
-                                </form>
+                    <input type="hidden" name="form_type" value="vehicle">
+                    <input type="hidden" name="id_vehicule" value="<?= e($veh['id_vehicule']) ?>">
 
-                                <!-- Edit -->
-                                <form method="POST">
-                                    <input type="hidden" name="form_type" value="vehicle">
-                                    <input type="hidden" name="id_vehicule" value="<?= e($veh['id_vehicule']) ?>">
+                    <button
+                        type="button"
+                        onclick="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.nextElementSibling.classList.remove('hidden');"
+                        class="whitespace-nowrap rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                        Supprimer
+                    </button>
 
-                                    <button
-                                        type="submit"
-                                        name="action"
-                                        value="edit"
-                                        class="whitespace-nowrap rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-700">
-                                        Modifier
-                                    </button>
-                                </form>
+                    <!-- Confirm -->
+                    <button
+                        type="submit"
+                        name="action"
+                        value="delete"
+                        class="hidden whitespace-nowrap rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                        Confirmer
+                    </button>
 
-                            </div>
-                        </td>
+                    <!-- Cancel -->
+                    <button
+                        type="button"
+                        onclick="this.previousElementSibling.classList.add('hidden'); this.classList.add('hidden'); this.previousElementSibling.previousElementSibling.classList.remove('hidden');"
+                        class="hidden whitespace-nowrap rounded-lg bg-gray-500 px-3 py-2 text-xs font-bold text-white hover:bg-gray-700">
+                        Annuler
+                    </button>
+
+                </form>
+
+                <!-- Edit -->
+
+                        <button
+                           type="button"
+                          class="edit-record whitespace-nowrap rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
+                          data-type="vehicle"
+                          data-id="<?= e($veh['id_vehicule']) ?>"
+                          data-marque="<?= e($veh['marque']) ?>"
+                          data-modele="<?= e($veh['modele']) ?>"
+                          data-immatriculation="<?= e($veh['immatriculation']) ?>"
+                          data-prix_jour="<?= e($veh['prix_jour']) ?>">
+                             Modifier
+                        </button>
+               
+
+            </div>
+        </td>
 
                     </tr>
 
@@ -1137,6 +1238,7 @@ function e($value): string {
 
         </table>
     </div>
+
 
     <p class="mt-3 text-xs text-ink/50">
         Faites défiler le tableau pour voir plus de véhicules.
@@ -1210,38 +1312,60 @@ function e($value): string {
                         </td>
 
                         <td class="p-3">
-                            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2">
 
-                                <!-- Delete button -->
-                                <form method="POST">
-                                    <input type="hidden" name="form_type" value="reservation">
-                                    <input type="hidden" name="id_reservation" value="<?= e($r['id_reservation']) ?>">
+                <!-- Delete form -->
+                <form method="POST" class="flex items-center gap-2">
 
-                                    <button
-                                        type="submit"
-                                        name="action"
-                                        value="delete"
-                                        class="whitespace-nowrap rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-700">
-                                        Supprimer
-                                    </button>
-                                </form>
+                    <input type="hidden" name="form_type" value="reserv">
+                    <input type="hidden" name="id_reservation" value="<?= e($r['id_reservation']) ?>">
 
-                                <!-- Edit button -->
-                                <form method="POST">
-                                    <input type="hidden" name="form_type" value="reservation">
-                                    <input type="hidden" name="id_reservation" value="<?= e($r['id_reservation']) ?>">
+                    <button
+                        type="button"
+                        onclick="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.nextElementSibling.classList.remove('hidden');"
+                        class="whitespace-nowrap rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                        Supprimer
+                    </button>
 
-                                    <button
-                                        type="submit"
-                                        name="action"
-                                        value="edit"
-                                        class="whitespace-nowrap rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-700">
-                                        Modifier
-                                    </button>
-                                </form>
+                    <!-- Confirm -->
+                    <button
+                        type="submit"
+                        name="action"
+                        value="delete"
+                        class="hidden whitespace-nowrap rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                        Confirmer
+                    </button>
 
-                            </div>
-                        </td>
+                    <!-- Cancel -->
+                    <button
+                        type="button"
+                        onclick="this.previousElementSibling.classList.add('hidden'); this.classList.add('hidden'); this.previousElementSibling.previousElementSibling.classList.remove('hidden');"
+                        class="hidden whitespace-nowrap rounded-lg bg-gray-500 px-3 py-2 text-xs font-bold text-white hover:bg-gray-700">
+                        Annuler
+                    </button>
+
+                </form>
+
+                <!-- Edit -->
+
+                        <button
+                           type="button"
+                          class="edit-record whitespace-nowrap rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
+                          data-type="reservation"
+                          data-id="<?= e($r['id_reservation']) ?>"
+                          data-id_client="<?= e($r['id_client']) ?>"
+                          data-id_vehicule="<?= e($r['id_vehicule']) ?>"
+                          data-date_debut="<?= e($r['date_debut']) ?>"
+                          data-date_fin="<?= e($r['date_fin']) ?>"
+                          data-prix_jour="<?= e($r['prix_jour']) ?>"
+                          data-caution="<?= e($r['caution']) ?>"
+                          data-statut="<?= e($r['statut']) ?>">
+                             Modifier
+                        </button>
+               
+
+            </div>
+        </td>
 
                     </tr>
 
@@ -1320,33 +1444,57 @@ function e($value): string {
                             <?= e($ent['description']) ?>
                         </td>
 
-                        <td class="p-3">
-                            <div class="flex items-center gap-2">
+        <td class="p-3">
+            <div class="flex items-center gap-2">
 
-                                <!-- Supprimer -->
-                                <form method="POST">
-                                    <input type="hidden" name="form_type" value="maintenance">
-                                    <input type="hidden" name="id_entretien" value="<?= e($ent['id_entretien']) ?>">
+                <!-- Delete form -->
+                <form method="POST" class="flex items-center gap-2">
 
-                                    <button type="submit" name="action" value="delete"
-                                        class="rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
-                                        Supprimer
-                                    </button>
-                                </form>
+                    <input type="hidden" name="form_type" value="entretien">
+                    <input type="hidden" name="id_entretien" value="<?= e($ent['id_entretien']) ?>">
 
-                                <!-- Modifier -->
-                                <form method="POST">
-                                    <input type="hidden" name="form_type" value="maintenance">
-                                    <input type="hidden" name="id_entretien" value="<?= e($ent['id_entretien']) ?>">
+                    <button
+                        type="button"
+                        onclick="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.nextElementSibling.classList.remove('hidden');"
+                        class="whitespace-nowrap rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                        Supprimer
+                    </button>
 
-                                    <button type="submit" name="action" value="edit"
-                                        class="rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700">
-                                        Modifier
-                                    </button>
-                                </form>
+                    <!-- Confirm -->
+                    <button
+                        type="submit"
+                        name="action"
+                        value="delete"
+                        class="hidden whitespace-nowrap rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                        Confirmer
+                    </button>
 
-                            </div>
-                        </td>
+                    <!-- Cancel -->
+                    <button
+                        type="button"
+                        onclick="this.previousElementSibling.classList.add('hidden'); this.classList.add('hidden'); this.previousElementSibling.previousElementSibling.classList.remove('hidden');"
+                        class="hidden whitespace-nowrap rounded-lg bg-gray-500 px-3 py-2 text-xs font-bold text-white hover:bg-gray-700">
+                        Annuler
+                    </button>
+
+                </form>
+
+                <!-- Edit -->
+
+                        <button
+                           type="button"
+                          class="edit-record whitespace-nowrap rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
+                          data-type="entretien"
+                          data-id="<?= e($ent['id_entretien']) ?>"
+                          data-id_vehicule="<?= e($ent['id_vehicule']) ?>"
+                          data-date_entretien="<?= e($ent['date_entretien']) ?>"
+                          data-description="<?= e($ent['description']) ?>">
+                             Modifier
+                        </button>
+               
+
+            </div>
+        </td>
 
                     </tr>
 
@@ -1380,6 +1528,22 @@ function e($value): string {
 <!-- JAVASCRIPT -->
 <!-- ================================= -->
 
+<div id="edit-dialog" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <form id="edit-form" method="POST" class="w-full max-w-lg space-y-4 rounded-2xl bg-white p-6 shadow-xl">
+        <div class="flex items-center justify-between">
+            <h2 id="edit-title" class="text-xl font-bold">Modifier</h2>
+            <button id="edit-close" type="button" class="rounded-lg px-3 py-1 text-xl text-gray-500 hover:bg-gray-100" aria-label="Fermer">&times;</button>
+        </div>
+        <input id="edit-type" type="hidden" name="record_type">
+        <input id="edit-id" type="hidden" name="record_id">
+        <div id="edit-fields" class="grid gap-3 sm:grid-cols-2"></div>
+        <div class="flex justify-end gap-2">
+            <button id="edit-cancel" type="button" class="rounded-lg bg-gray-100 px-4 py-2 font-semibold hover:bg-gray-200">Annuler</button>
+            <button type="submit" class="rounded-lg bg-forest px-4 py-2 font-bold text-white hover:bg-[#164735]">Enregistrer</button>
+        </div>
+    </form>
+</div>
+
 <script>
 
     // Display today's date
@@ -1397,6 +1561,25 @@ function e($value): string {
     // Mobile menu
     const menuToggle = document.getElementById("menu-toggle");
     const dashboardNav = document.getElementById("dashboard-nav");
+    const dashboardLinks = document.querySelectorAll('.dashboard-link');
+
+    function setActiveDashboardLink(activeLink) {
+        dashboardLinks.forEach(link => {
+            link.classList.remove('bg-white/10', 'border-white/10', 'text-white', 'font-bold', 'shadow-sm');
+            link.classList.add('border-transparent', 'text-white/65');
+            if (link === activeLink) {
+                link.classList.remove('border-transparent', 'text-white/65');
+                link.classList.add('bg-white/10', 'border-white/10', 'text-white', 'font-bold', 'shadow-sm');
+            }
+        });
+    }
+
+    dashboardLinks.forEach(link => {
+        link.addEventListener('click', () => setActiveDashboardLink(link));
+    });
+
+    const selectedLink = [...dashboardLinks].find(link => link.getAttribute('href') === window.location.hash);
+    setActiveDashboardLink(selectedLink || dashboardLinks[0]);
 
     if (menuToggle && dashboardNav) {
 
@@ -1407,6 +1590,100 @@ function e($value): string {
 
     }
 
+    const client = document.getElementById('supprimer-client');
+    const confirm = document.getElementById('confirme-client');
+    const annule = document.getElementById('annule-client');
+
+    if (client && confirm && annule) {
+        client.addEventListener('click', () => {
+            confirm.classList.remove('hidden');
+            annule.classList.remove('hidden');
+            client.classList.add('hidden');
+        });
+
+        annule.addEventListener('click', () => {
+            confirm.classList.add('hidden');
+            annule.classList.add('hidden');
+            client.classList.remove('hidden');
+        });
+    }
+
+    const mod = document.getElementById('cli-mod');
+    const info = document.getElementById('cli-info');
+
+    if (mod && info) {
+        document.querySelectorAll('.cli-edit').forEach(button => {
+            button.addEventListener('click', () => {
+                openEditForm(button);
+            });
+        });
+    }
+
+    const editDialog = document.getElementById('edit-dialog');
+    const editFields = document.getElementById('edit-fields');
+    const clientsForEdit = <?= json_encode($clients, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+    const vehiclesForEdit = <?= json_encode($liste_vehicules, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+    const editDefinitions = {
+        client: [['nom', 'Nom'], ['prenom', 'Prénom'], ['telephone', 'Téléphone'], ['email', 'E-mail', 'email']],
+        vehicle: [['marque', 'Marque'], ['modele', 'Modèle'], ['immatriculation', 'Immatriculation'], ['prix_jour', 'Prix par jour', 'number']],
+        reservation: [['id_client', 'Client', 'client-select'], ['id_vehicule', 'Véhicule', 'vehicle-select'], ['date_debut', 'Date de début', 'date'], ['date_fin', 'Date de fin', 'date'], ['prix_jour', 'Prix par jour', 'number'], ['caution', 'Caution', 'number'], ['statut', 'Statut']],
+        entretien: [['id_vehicule', 'Véhicule', 'vehicle-select'], ['date_entretien', 'Date', 'date'], ['description', 'Description']]
+    };
+
+    function openEditForm(button) {
+        const type = button.dataset.type;
+        const fields = editDefinitions[type];
+        if (!fields || !editDialog || !editFields) return;
+
+        document.getElementById('edit-type').value = type;
+        document.getElementById('edit-id').value = button.dataset.id;
+        document.getElementById('edit-title').textContent = `Modifier ${type}`;
+        editFields.replaceChildren();
+
+        fields.forEach(([name, label, inputType = 'text']) => {
+            const wrapper = document.createElement('label');
+            wrapper.className = 'block text-sm font-semibold text-ink/70';
+            wrapper.textContent = label;
+            let input;
+            if (inputType === 'client-select' || inputType === 'vehicle-select') {
+                input = document.createElement('select');
+                const options = inputType === 'client-select' ? clientsForEdit : vehiclesForEdit;
+                options.forEach(option => {
+                    const item = document.createElement('option');
+                    item.value = inputType === 'client-select' ? option.id_client : option.id_vehicule;
+                    item.textContent = inputType === 'client-select'
+                        ? `${option.nom} ${option.prenom}`
+                        : `${option.marque} ${option.modele} — ${option.immatriculation}`;
+                    input.appendChild(item);
+                });
+            } else {
+                input = document.createElement('input');
+                input.type = inputType;
+            }
+            input.name = name;
+            input.required = true;
+            input.value = button.dataset[name] ?? '';
+            input.className = 'mt-1 w-full rounded-lg border border-black/10 px-3 py-2 text-sm';
+            wrapper.appendChild(input);
+            editFields.appendChild(wrapper);
+        });
+
+        editDialog.classList.remove('hidden');
+        editDialog.classList.add('flex');
+    }
+
+    document.querySelectorAll('.edit-record').forEach(button => {
+        button.addEventListener('click', () => openEditForm(button));
+    });
+
+    function closeEditForm() {
+        editDialog.classList.add('hidden');
+        editDialog.classList.remove('flex');
+    }
+    document.getElementById('edit-close').addEventListener('click', closeEditForm);
+    document.getElementById('edit-cancel').addEventListener('click', closeEditForm);
+
+    
 </script>
 
 </body>
