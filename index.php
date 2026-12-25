@@ -106,6 +106,9 @@ $liste_entretiens = $pdo->query("
     ORDER BY e.date_entretien DESC
 ")->fetchAll(PDO::FETCH_ASSOC);
 
+$liste_paiement = $pdo->query("SELECT * FROM paiement ORDER BY id_paiement DESC")
+    ->fetchAll(PDO::FETCH_ASSOC);
+
 // Helper to escape output
 function e($value): string {
     return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
@@ -1519,6 +1522,129 @@ function e($value): string {
 
 </section>
 
+
+        <!-- ================================= -->
+        <!-- payement TABLE -->
+        <!-- ================================= -->
+
+<section id="paiement" class="mt-6 rounded-2xl border border-black/[0.05] bg-white p-5 shadow-sm">
+
+    <h2 class="mb-4 font-display text-lg font-extrabold">
+        Paiements
+    </h2>
+
+    <div class="max-h-[500px] overflow-auto rounded-xl border border-black/5
+                [&::-webkit-scrollbar]:w-2
+                [&::-webkit-scrollbar]:h-2
+                [&::-webkit-scrollbar-track]:bg-gray-100
+                [&::-webkit-scrollbar-thumb]:rounded-full
+                [&::-webkit-scrollbar-thumb]:bg-forest
+                [&::-webkit-scrollbar-thumb:hover]:bg-[#164735]">
+
+        <table class="w-full min-w-[900px] text-left text-sm">
+
+            <thead class="sticky top-0 z-10 border-b bg-[#f5f7f4] text-ink/60">
+                <tr>
+                    <th class="p-3">Réservation</th>
+                    <th class="p-3">Montant</th>
+                    <th class="p-3">Date du paiement</th>
+                    <th class="p-3">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <?php foreach ($liste_paiement as $ent): ?>
+
+                    <tr class="border-b border-black/5 transition hover:bg-[#f5f7f4]">
+
+                        <td class="p-3">
+                            <?= e($ent['id_reservation']) ?>
+                        </td>
+
+                        <td class="p-3">
+                            <?= number_format((float) $ent['montant'] / 100, 2, ',', '') ?> DH
+                        </td>
+
+                        <td class="p-3">
+                            <?= e($ent['date_paiement']) ?>
+                        </td>
+
+        <td class="p-3">
+            <div class="flex items-center gap-2">
+
+                <!-- Delete form -->
+                <form method="POST" class="flex items-center gap-2">
+
+                    <input type="hidden" name="form_type" value="paiement">
+                    <input type="hidden" name="id_paiement" value="<?= e($ent['id_paiement']) ?>">
+
+                    <button
+                        type="button"
+                        onclick="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.nextElementSibling.classList.remove('hidden');"
+                        class="whitespace-nowrap rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                        Supprimer
+                    </button>
+
+                    <!-- Confirm -->
+                    <button
+                        type="submit"
+                        name="action"
+                        value="delete"
+                        class="hidden whitespace-nowrap rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                        Confirmer
+                    </button>
+
+                    <!-- Cancel -->
+                    <button
+                        type="button"
+                        onclick="this.previousElementSibling.classList.add('hidden'); this.classList.add('hidden'); this.previousElementSibling.previousElementSibling.classList.remove('hidden');"
+                        class="hidden whitespace-nowrap rounded-lg bg-gray-500 px-3 py-2 text-xs font-bold text-white hover:bg-gray-700">
+                        Annuler
+                    </button>
+
+                </form>
+
+                <!-- Edit -->
+
+                        <button
+                           type="button"
+                          class="edit-record whitespace-nowrap rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
+                          data-type="paiement"
+                          data-id="<?= e($ent['id_paiement']) ?>"
+                          data-id_reservation="<?= e($ent['id_reservation']) ?>"
+                          data-montant="<?= e($ent['montant']) ?>"
+                          data-date_paiement="<?= e($ent['date_paiement']) ?>">
+                             Modifier
+                        </button>
+               
+
+            </div>
+        </td>
+
+                    </tr>
+
+                <?php endforeach; ?>
+
+                <?php if (empty($liste_paiement)): ?>
+                    <tr>
+                        <td colspan="4" class="p-4 text-center text-ink/50">
+                            Aucun entretien trouvé.
+                        </td>
+                    </tr>
+                <?php endif; ?>
+
+            </tbody>
+
+        </table>
+    </div>
+
+    <p class="mt-2 text-xs text-ink/50">
+        Faites défiler le tableau pour voir plus de paiements.
+    </p>
+
+</section>
+
     </main>
 
 </div>
@@ -1623,11 +1749,13 @@ function e($value): string {
     const editFields = document.getElementById('edit-fields');
     const clientsForEdit = <?= json_encode($clients, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
     const vehiclesForEdit = <?= json_encode($liste_vehicules, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+    const reservationsForEdit = <?= json_encode($reservations, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
     const editDefinitions = {
         client: [['nom', 'Nom'], ['prenom', 'Prénom'], ['telephone', 'Téléphone'], ['email', 'E-mail', 'email']],
         vehicle: [['marque', 'Marque'], ['modele', 'Modèle'], ['immatriculation', 'Immatriculation'], ['prix_jour', 'Prix par jour', 'number']],
         reservation: [['id_client', 'Client', 'client-select'], ['id_vehicule', 'Véhicule', 'vehicle-select'], ['date_debut', 'Date de début', 'date'], ['date_fin', 'Date de fin', 'date'], ['prix_jour', 'Prix par jour', 'number'], ['caution', 'Caution', 'number'], ['statut', 'Statut']],
-        entretien: [['id_vehicule', 'Véhicule', 'vehicle-select'], ['date_entretien', 'Date', 'date'], ['description', 'Description']]
+        entretien: [['id_vehicule', 'Véhicule', 'vehicle-select'], ['date_entretien', 'Date', 'date'], ['description', 'Description']],
+        paiement: [['id_reservation', 'Réservation', 'reservation-select'], ['date_paiement', 'Date du paiement', 'date'], ['montant', 'Montant', 'number']]
     };
 
     function openEditForm(button) {
@@ -1645,15 +1773,24 @@ function e($value): string {
             wrapper.className = 'block text-sm font-semibold text-ink/70';
             wrapper.textContent = label;
             let input;
-            if (inputType === 'client-select' || inputType === 'vehicle-select') {
+            if (inputType === 'client-select' || inputType === 'vehicle-select' || inputType === 'reservation-select') {
                 input = document.createElement('select');
-                const options = inputType === 'client-select' ? clientsForEdit : vehiclesForEdit;
+                let options;
+                if (inputType === 'client-select') options = clientsForEdit;
+                else if (inputType === 'vehicle-select') options = vehiclesForEdit;
+                else options = reservationsForEdit;
                 options.forEach(option => {
                     const item = document.createElement('option');
-                    item.value = inputType === 'client-select' ? option.id_client : option.id_vehicule;
-                    item.textContent = inputType === 'client-select'
-                        ? `${option.nom} ${option.prenom}`
-                        : `${option.marque} ${option.modele} — ${option.immatriculation}`;
+                    if (inputType === 'client-select') {
+                        item.value = option.id_client;
+                        item.textContent = `${option.nom} ${option.prenom}`;
+                    } else if (inputType === 'vehicle-select') {
+                        item.value = option.id_vehicule;
+                        item.textContent = `${option.marque} ${option.modele} — ${option.immatriculation}`;
+                    } else {
+                        item.value = option.id_reservation;
+                        item.textContent = `${option.id_reservation} - ${option.statut}`;
+                    }
                     input.appendChild(item);
                 });
             } else {

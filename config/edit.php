@@ -28,6 +28,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['record_type'])) {
         $statement->execute([$_POST['id_vehicule'], $_POST['date_entretien'], $_POST['description'], $id]);
     }
 
+      if ($_POST['record_type'] === 'paiement') {
+        $sql = 'UPDATE paiement SET id_reservation = ?, date_paiement = ?, montant = ? WHERE id_paiement = ?';
+        $statement = $pdo->prepare($sql);
+        $statement->execute([$_POST['id_reservation'], $_POST['date_paiement'], $_POST['montant'], $id]);
+    }
+
     header('Location: index.php');
     exit;
 }

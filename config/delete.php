@@ -7,6 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
         'vehicle' => ['id_vehicule', 'vehicule'],
         'reserv' => ['id_reservation', 'reservation'],
         'entretien' => ['id_entretien', 'entretien'],
+        'paiement' => ['id_paiement', 'paiement'],
     ];
 
     $formType = $_POST['form_type'] ?? '';
