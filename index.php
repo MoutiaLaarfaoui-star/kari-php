@@ -922,92 +922,20 @@ function e($value): string {
 
 
 <section id="clien" class=" mt-6 rounded-2xl border border-black/[0.05] bg-white p-5 shadow-sm">
-    <div id="cli-mod" class="hidden">
-                     <form method="POST" action="" class=" mt-4 space-y-3">
-                        <h1 class="text-xl font-bold">modifier</h1>
-
-                        <input type="hidden" name="client" value="client">
-
-                        <div id="add-client" class="grid grid-cols-2 gap-3">
-
-                            <label class="block text-xs font-semibold text-ink/60">
-                                Prénom
-
-                                <input
-                                    name="prenom"
-                                    required
-                                    value="<?= e($prenom) ?>"
-                                    class="mt-1 w-full rounded-lg border border-black/10 px-3 py-2 text-sm"
-                                >
-                            </label>
-
-                            <label class="block text-xs font-semibold text-ink/60">
-                                Nom
-
-                                <input
-                                    name="nom"
-                                    required
-                                    value="<?= e($nom) ?>"
-                                    class="mt-1 w-full rounded-lg border border-black/10 px-3 py-2 text-sm"
-                                >
-                            </label>
-
-                        </div>
-
-
-                        <label class="block text-xs font-semibold text-ink/60">
-                            Téléphone
-
-                            <input
-                                name="telephone"
-                                type="tel"
-                                required
-                                value="<?= e($telephone) ?>"
-                                class="mt-1 w-full rounded-lg border border-black/10 px-3 py-2 text-sm"
-                            >
-                        </label>
-
-
-                        <label class="block text-xs font-semibold text-ink/60">
-                            E-mail
-
-                            <input
-                                name="email"
-                                type="email"
-                                required
-                                value="<?= e($email) ?>"
-                                class="mt-1 w-full rounded-lg border border-black/10 px-3 py-2 text-sm"
-                            >
-                        </label>
-
-
-                        <?php if (!empty($errormessage)): ?>
-                            <div class="rounded-lg bg-red-100 p-3 text-sm text-red-700">
-                                <?= e($errormessage) ?>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if (!empty($succsesmessage)): ?>
-                            <div class="rounded-lg bg-green-100 p-3 text-sm text-green-700">
-                                <?= e($succsesmessage) ?>
-                            </div>
-                        <?php endif; ?>
-
-
-                        <button
-                            type="submit"
-                            class="w-full rounded-lg bg-forest px-4 py-2.5 text-sm font-bold text-white hover:bg-[#164735]"
-                        >
-                            Enregistrer le client
-                        </button>
-
-                    </form>  
-    </div>
                    
     <div id="cli-info" class="">
-                      <h2 class="mb-4 font-display text-lg font-extrabold">
-        les clients
-        </h2>
+        <h2 class="mb-4 font-display text-lg font-extrabold">
+       les clients
+       </h2>
+        
+
+          <input
+        type="text"
+        name="search"
+        placeholder="Rechercher..."
+        class="w-full rounded-lg border border-gray-200 bg-white text-sm outline-none mb-2  p-2 focus:border-[#1d5945]"
+        >
+        
 
         <!-- Scroll container -->
             <div class="max-h-[500px] overflow-auto rounded-xl border border-black/5
