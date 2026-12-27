@@ -1,6 +1,5 @@
 <?php
 
-// Delete only the record type explicitly submitted by a confirmation form.
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
     $deleteTargets = [
         'client' => ['id_client', 'client'],
