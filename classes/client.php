@@ -1,66 +1,49 @@
+
 <?php 
 
 class Client {
 
-    public $nom;
-    public $prenom;
-    public $email;
-    public $telephone;
+    private string $nom;
+    private string $prenom;
+    private string $email;
+    private string $telephone;
 
-    public function afficherClient() {
+    public function __construct($nom, $prenom, $email, $telephone) {
 
-        if (!filter_var($this->email, FILTER_VALIDATE_EMAIL)) {
-            echo "Email non valide !!!!";
-        } else {
+        // 1. Vérifier le nom
+        if (mb_strlen($nom, "UTF-8") < 2 || mb_strlen($nom, "UTF-8") > 40) {
 
-            echo "Nom : " . $this->nom . "<br>";
-            echo "Prenom : " . $this->prenom . "<br>";
-            echo "Email : " . $this->email . "<br>";
-            echo "Telephone : " . $this->telephone . "<br>";
+            throw new InvalidArgumentException("Le nom doit contenir entre 2 et 40 caractères.");
+
         }
+
+        // 2. Vérifier le téléphone
+        if (!preg_match('/^0[567][0-9]{8}$/', $telephone)) {
+
+            throw new InvalidArgumentException("Le téléphone doit commencer par 05, 06 ou 07 et contenir 10 chiffres.");
+
+        }
+
+        // 3. Ranger les valeurs
+        $this->nom = $nom;
+        $this->prenom = $prenom;
+        $this->email = $email;
+        $this->telephone = $telephone;
+
     }
 
-    public function nomComplet() {
-        echo  $this->nom . " " . $this->prenom . "<br>";  
+    public function getPhone() {
+        return $this->telephone;
+    }
+    public function getNom() {
+        return $this->nom;
+    }
+    public function getPrenom() {
+        return $this->prenom;
+    }
+
+    public function getEmail() {
+        return $this->email;
     }
 }
-
-class ClientConstactur {
-
-    public $nom;
-    public $prenom;
-    public $email;
-    public $telephone;
-
-    public function __construct($nom, $prenom, $email, $telephone)
-    {
-        echo "Nom : " . $this->nom = $nom. "<br>";
-        echo "Prenom : " . $this->prenom = $prenom. "<br>";
-        echo "Email : " . $this->email = $email . "<br>";
-        echo "Telephone : " . $this->telephone = $telephone . "<br>";
-    }
-};
-
-$client03 = new ClientConstactur("moutia","laarfaoui","moutialaarfaoui@gmail.com" ,"0612369587");
-
-// $client03->nom = "moutia";
-// $client03->prenom = "laarfaoui";
-// $client03->email = "moutialaarfaoui@gmail.com";
-// $client03->telephone = "0612369587";
-
-
-// $client02 = new Client();
-
-// $client02->nom = "salah";
-// $client02->prenom = "laarfaoui";
-// $client02->email = "salahlaarfaoui@gmail.com";
-// $client02->telephone = "0612355587";
-
-// $client01->afficherClient();
-// $client01->nomComplet();
-
-// echo "<br>";
-
-
-// $client02->afficherClient();
-// $client02->nomComplet();
+?>
