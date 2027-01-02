@@ -4,6 +4,7 @@ require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/config/creat.php';
 require_once __DIR__ . '/config/delete.php';
 require_once __DIR__ . '/config/edit.php';
+require_once __DIR__ . '/config/search.php';
 
 // =====================================
 // DASHBOARD STATISTICS
@@ -13,6 +14,8 @@ require_once __DIR__ . '/config/edit.php';
 $total_vehicules = (int) $pdo
     ->query("SELECT COUNT(*) FROM vehicule")
     ->fetchColumn();
+
+    
 
 // vehicles despo 
 $sql_disponibles = "
@@ -201,6 +204,14 @@ function e($value): string {
                 ▦ Vue d’ensemble
             </a>
 
+            <a href="#admin-actions" class="dashboard-link group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-sm text-white/65 transition duration-200 hover:translate-x-1 hover:border-white/10 hover:bg-white/10 hover:text-lime hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
+                ＋ Administration
+            </a>
+
+            <a href="#clien" class="dashboard-link group flex items-center gap-3 rounded-xl border border-white/10 bg-white/10 px-3 py-3 text-sm font-bold text-white shadow-sm transition duration-200 hover:translate-x-1 hover:border-lime/30 hover:bg-white/15 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
+                👥 clients
+            </a>
+
             <a href="#fleet" class="dashboard-link group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-sm text-white/65 transition duration-200 hover:translate-x-1 hover:border-white/10 hover:bg-white/10 hover:text-lime hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
                 ◉ Parc automobile
             </a>
@@ -213,9 +224,11 @@ function e($value): string {
                 ⚙ Entretiens
             </a>
 
-            <a href="#admin-actions" class="dashboard-link group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-sm text-white/65 transition duration-200 hover:translate-x-1 hover:border-white/10 hover:bg-white/10 hover:text-lime hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
-                ＋ Administration
+             <a href="#paiement" class="dashboard-link group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-sm text-white/65 transition duration-200 hover:translate-x-1 hover:border-white/10 hover:bg-white/10 hover:text-lime hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
+                $ paiement
             </a>
+
+            
 
         </nav>
 
@@ -921,133 +934,146 @@ function e($value): string {
         <!-- ================================= -->
 
 
-<section id="clien" class=" mt-6 rounded-2xl border border-black/[0.05] bg-white p-5 shadow-sm">
-                   
-    <div id="cli-info" class="">
-        <h2 class="mb-4 font-display text-lg font-extrabold">
-       les clients
-       </h2>
-        
 
-          <input
-        type="text"
-        name="search"
-        placeholder="Rechercher..."
-        class="w-full rounded-lg border border-gray-200 bg-white text-sm outline-none mb-2  p-2 focus:border-[#1d5945]"
-        >
-        
+<section id="clien" class="mt-6 rounded-2xl border border-black/[0.05] bg-white p-5 shadow-sm">
+
+    <div id="cli-info">
+
+        <h2 class="mb-4 font-display text-lg font-extrabold">
+            Les clients
+        </h2>
+
+        <!-- Search -->
+        <form method="GET" action="index.php" class="mb-4">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Rechercher..."
+                value="<?= e($search) ?>"
+                class="w-64 rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#1d5945]"
+            >
+
+            <button type="submit"
+                class="rounded-lg bg-[#1d5945] px-3 py-2 text-sm text-white">
+                Search
+            </button>
+
+        </form>
 
         <!-- Scroll container -->
-            <div class="max-h-[500px] overflow-auto rounded-xl border border-black/5
-                [&::-webkit-scrollbar]:w-2
-                [&::-webkit-scrollbar]:h-2
-                [&::-webkit-scrollbar-track]:bg-gray-100
-                [&::-webkit-scrollbar-thumb]:rounded-full
-                [&::-webkit-scrollbar-thumb]:bg-forest
-                [&::-webkit-scrollbar-thumb:hover]:bg-[#164735]">
+        <div class="max-h-[500px] overflow-auto rounded-xl border border-black/5
+            [&::-webkit-scrollbar]:w-2
+            [&::-webkit-scrollbar]:h-2
+            [&::-webkit-scrollbar-track]:bg-gray-100
+            [&::-webkit-scrollbar-thumb]:rounded-full
+            [&::-webkit-scrollbar-thumb]:bg-forest
+            [&::-webkit-scrollbar-thumb:hover]:bg-[#164735]">
 
-        <table class="w-full min-w-[900px] text-left text-sm">
+            <table class="w-full min-w-[900px] text-left text-sm">
 
-            <thead class="sticky top-0 z-10 border-b bg-[#f5f7f4] text-ink/60">
-                <tr>
-                    <th class="p-3">ID</th>
-                    <th class="p-3">Nom</th>
-                    <th class="p-3">Prenom</th>
-                    <th class="p-3">telephone</th>
-                    <th class="p-3">Email</th>
-                    <th class="p-3">Actions</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-          <?php foreach ($clients as $veh): ?>
-
-       <tr class="border-b border-black/5 transition hover:bg-[#f5f7f4]">
-
-        <td class="p-3"><?= e($veh['id_client']) ?></td>
-        <td class="p-3"><?= e($veh['nom']) ?></td>
-        <td class="p-3"><?= e($veh['prenom']) ?></td>
-        <td class="p-3"><?= e($veh['telephone']) ?></td>
-        <td class="p-3"><?= e($veh['email']) ?></td>
-
-        <td class="p-3">
-            <div class="flex items-center gap-2">
-
-                <!-- Delete form -->
-                <form method="POST" class="flex items-center gap-2">
-
-                    <input type="hidden" name="form_type" value="client">
-                    <input type="hidden" name="id_client" value="<?= e($veh['id_client']) ?>">
-
-                    <button
-                        type="button"
-                        onclick="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.nextElementSibling.classList.remove('hidden');"
-                        class="whitespace-nowrap rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
-                        Supprimer
-                    </button>
-
-                    <!-- Confirm -->
-                    <button
-                        type="submit"
-                        name="action"
-                        value="delete"
-                        class="hidden whitespace-nowrap rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
-                        Confirmer
-                    </button>
-
-                    <!-- Cancel -->
-                    <button
-                        type="button"
-                        onclick="this.previousElementSibling.classList.add('hidden'); this.classList.add('hidden'); this.previousElementSibling.previousElementSibling.classList.remove('hidden');"
-                        class="hidden whitespace-nowrap rounded-lg bg-gray-500 px-3 py-2 text-xs font-bold text-white hover:bg-gray-700">
-                        Annuler
-                    </button>
-
-                </form>
-
-                <!-- Edit -->
-
-                        <button
-                           class="cli-edit whitespace-nowrap rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
-                           data-type="client"
-                           data-id="<?= e($veh['id_client']) ?>"
-                           data-nom="<?= e($veh['nom']) ?>"
-                           data-prenom="<?= e($veh['prenom']) ?>"
-                           data-telephone="<?= e($veh['telephone']) ?>"
-                           data-email="<?= e($veh['email']) ?>"
-                           type="button"
-                          >
-                             Modifier
-                        </button>
-               
-
-            </div>
-        </td>
-
-     </tr>
-
-      <?php endforeach; ?>
-
-                <?php if (empty($liste_vehicules)): ?>
+                <thead class="sticky top-0 z-10 border-b bg-[#f5f7f4] text-ink/60">
                     <tr>
-                        <td colspan="6" class="p-6 text-center text-ink/50">
-                            Aucun véhicule trouvé.
-                        </td>
+                        <th class="p-3">ID</th>
+                        <th class="p-3">Nom</th>
+                        <th class="p-3">Prenom</th>
+                        <th class="p-3">Telephone</th>
+                        <th class="p-3">Email</th>
+                        <th class="p-3">Actions</th>
                     </tr>
-                <?php endif; ?>
+                </thead>
 
-            </tbody>
+                <tbody>
 
-        </table>
-       </div>
+                    <?php if (!empty($clientsfind)): ?>
 
-       <p class="mt-3 text-xs text-ink/50">
-        Faites défiler le tableau pour voir plus de véhicules.
-       </p>
+                        <?php foreach ($clientsfind as $veh): ?>
+
+                            <tr class="border-b border-black/5 transition hover:bg-[#f5f7f4]">
+
+                                <td class="p-3"><?= e($veh['id_client']) ?></td>
+                                <td class="p-3"><?= e($veh['nom']) ?></td>
+                                <td class="p-3"><?= e($veh['prenom']) ?></td>
+                                <td class="p-3"><?= e($veh['telephone']) ?></td>
+                                <td class="p-3"><?= e($veh['email']) ?></td>
+
+                                <td class="p-3">
+
+                                    <div class="flex items-center gap-2">
+
+                                        <!-- Delete -->
+                                        <form method="POST" class="flex items-center gap-2">
+
+                                            <input type="hidden" name="form_type" value="client">
+
+                                            <input type="hidden" name="id_client"
+                                                value="<?= e($veh['id_client']) ?>">
+
+                                            <button
+                                                type="button"
+                                                onclick="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.nextElementSibling.classList.remove('hidden');"
+                                                class="whitespace-nowrap rounded-lg bg-red-500 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">
+                                                Supprimer
+                                            </button>
+
+                                            <button
+                                                type="submit"
+                                                name="action"
+                                                value="delete"
+                                                class="hidden whitespace-nowrap rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white">
+                                                Confirmer
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                onclick="this.previousElementSibling.classList.add('hidden'); this.classList.add('hidden'); this.previousElementSibling.previousElementSibling.classList.remove('hidden');"
+                                                class="hidden whitespace-nowrap rounded-lg bg-gray-500 px-3 py-2 text-xs font-bold text-white">
+                                                Annuler
+                                            </button>
+
+                                        </form>
+
+                                        <!-- Edit -->
+                                        <button
+                                            class="edit-record whitespace-nowrap rounded-lg bg-blue-500 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
+                                            data-type="client"
+                                            data-id="<?= e($veh['id_client']) ?>"
+                                            data-nom="<?= e($veh['nom']) ?>"
+                                            data-prenom="<?= e($veh['prenom']) ?>"
+                                            data-telephone="<?= e($veh['telephone']) ?>"
+                                            data-email="<?= e($veh['email']) ?>"
+                                            type="button">
+                                            Modifier
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    <?php else: ?>
+
+                        <tr>
+                            <td colspan="6" class="p-6 text-center text-ink/50">
+                                Aucun client trouvé.
+                            </td>
+                        </tr>
+                    <?php endif; ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="mt-3 text-xs text-ink/50">
+            Faites défiler le tableau pour voir plus de clients.
+        </p>
+
     </div>
-
-    
 
 </section>
 
