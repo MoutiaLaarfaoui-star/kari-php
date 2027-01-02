@@ -15,6 +15,8 @@ $total_vehicules = (int) $pdo
     ->query("SELECT COUNT(*) FROM vehicule")
     ->fetchColumn();
 
+    
+
 // vehicles despo 
 $sql_disponibles = "
     SELECT COUNT(*)
